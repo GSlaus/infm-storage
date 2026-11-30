@@ -11,8 +11,9 @@ services:
       - DOCKER_INFLUXDB_INIT_BUCKET=timeseries
       - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=password
     volumes:
-      - "./data/influxdb2_data/config:/etc/influxdb2"
-      - "./data/influxdb2_data/data:/var/lib/influxdb2"
+      # Named volumes (not bind mounts): InfluxDB fails on Windows/OneDrive-synced folders
+      - influxdb-config:/etc/influxdb2
+      - influxdb-data:/var/lib/influxdb2
 
   mqtt-simulator:
     # MQTT simulator that publishes sensor data (from the MQTT lecture)
@@ -62,5 +63,10 @@ services:
     ports:
       - "3000:3000"   # Grafana web interface
     volumes:
-      - ./data/grafana:/var/lib/grafana
+      - grafana-data:/var/lib/grafana
     restart: unless-stopped
+
+volumes:
+  influxdb-config:
+  influxdb-data:
+  grafana-data:

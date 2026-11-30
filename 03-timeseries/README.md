@@ -29,9 +29,11 @@
 > Het --watch argument zorgt ervoor dat de mqtt-simulator opnieuw gestart wordt als je de bestanden (bv. configuratie) daarvan wijzigt.
 
 Als je later opnieuw wil beginnen met een lege database,
-- stop je de containers (Ctrl-C), `docker compose down`
-- verwijder je de folder `influxdb2_data` die aangemaakt werd in de `data`-folder
+- stop je de containers (Ctrl-C)
+- voer je `docker compose down -v` uit (de `-v` verwijdert ook de opgeslagen InfluxDB- en Grafana-data)
 - start je de database opnieuw (`docker compose up --build --watch`)
+
+> Staat je project in een OneDrive-folder? Verplaats het dan best naar een folder buiten OneDrive (bv. `C:\dev`), want OneDrive kan problemen geven met Docker.
 
 ## Oefeningen
 
